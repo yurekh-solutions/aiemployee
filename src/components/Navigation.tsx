@@ -52,10 +52,16 @@ const Navigation = () => {
 
           {/* CTA (Desktop) */}
           <div className="hidden md:block">
-            <button className="bg-gradient-to-r from-orange-500 to-red-500 text-white px-5 py-2 rounded-full flex items-center gap-2 hover:scale-105 transition-transform">
-              <Phone className="w-4 h-4" />
-              Get In Touch
-            </button>
+            <button
+  onClick={() => {
+    document.getElementById("demo")?.scrollIntoView({ behavior: "smooth" });
+  }}
+  className="w-full bg-gradient-to-r from-orange-500 to-red-500 text-white px-5 py-2 rounded-full flex items-center justify-center gap-2"
+>
+  <Phone className="w-4 h-4" />
+  Get In Touch
+</button>
+
           </div>
 
           {/* Mobile Toggle */}
