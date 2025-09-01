@@ -1,15 +1,16 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Play, MessageCircle } from 'lucide-react';
 import aiBg from '../assets/ai.webp';
+import home from '../assets/home.webp';
 
 // Button component
 const Button = ({ children, className, variant = 'primary', ...props }) => {
   const baseClasses =
     'relative inline-flex items-center justify-center font-medium rounded-full transition-all duration-300 transform-gpu overflow-hidden focus:outline-none focus:ring-2 focus:ring-offset-2';
-  
+
   const primaryClasses =
     'bg-gradient-to-r from-orange-500 to-red-500 text-white shadow-lg hover:from-orange-600 hover:to-red-600 hover:scale-105';
-  
+
   const outlineClasses =
     'text-white border border-white/20 hover:bg-white/10 hover:border-orange-400';
 
@@ -26,6 +27,32 @@ const Button = ({ children, className, variant = 'primary', ...props }) => {
 };
 
 const Hero = () => {
+const texts = [
+  <>
+    Let your AI Employee <span className="gradient-text font-semibold text-orange-400">Capture Leads </span> 
+    by engaging visitors instantly their details without missing opportunities
+  </>,
+  <>
+    <span className="gradient-text font-semibold text-orange-400">Manage Bookings </span> 
+    and respond naturally to customers with confirmations, reminders, and real-time updates
+  </>,
+  <>
+    Convert them into <span className="gradient-text font-semibold text-orange-400">Customers 24/7 </span> 
+    by nurturing conversations, offering recommendations, and closing sales automatically
+  </>,
+];
+
+
+  const [index, setIndex] = useState(0);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setIndex((prev) => (prev + 1) % texts.length);
+    }, 3000); // 3 seconds per text
+
+    return () => clearInterval(interval);
+  }, [texts.length]);
+
   return (
     <section
       className="relative min-h-screen flex items-center justify-center overflow-hidden font-sans bg-cover bg-center pt-20 md:pt-24"
@@ -35,20 +62,11 @@ const Hero = () => {
       <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/95 to-black/40" />
 
       {/* Content */}
-      <div className="relative z-10 container mx-auto px-4 text-center">
+      <div className="relative z-10 container mx-auto px-4 text-center mt-20">
         <div className="max-w-3xl md:max-w-5xl mx-auto">
-          
-          {/* Subtitle */}
-          <p
-            className="text-lg sm:text-xl md:text-3xl lg:text-4xl text-white mb-8 sm:mb-12 leading-relaxed animate-fade-in-up"
-            style={{ animationDelay: '0.5s' }}
-          >
-            Let your AI Employee{' '}
-            <span className="gradient-text font-semibold text-orange-400">Capture Leads</span>,{' '}
-            <span className="gradient-text font-semibold text-orange-400">Manage Bookings</span>, and respond naturally to client
-            inquiries &{' '} <br />
-            <span className="gradient-text font-semibold text-orange-400 ">Convert them into Customers!</span>{' '}
-            24/7.
+          {/* Subtitle with looping text */}
+          <p className="text-lg sm:text-xl md:text-3xl lg:text-4xl text-white mb-8 sm:mb-12 leading-relaxed animate-fade-in-up min-h-[90px]">
+            {texts[index]}
           </p>
 
           {/* Action Buttons */}
@@ -70,36 +88,37 @@ const Hero = () => {
             </Button>
           </div>
 
-          {/* Stats */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-8 max-w-xl md:max-w-3xl mx-auto">
-            <div
-              className="glass p-4 sm:p-6 rounded-2xl border border-white/20 hover:border-orange-400 transition-all duration-300 group hover:scale-105 animate-fade-in-up"
-              style={{ animationDelay: '1.1s' }}
-            >
-              <div className="text-2xl sm:text-3xl font-bold text-orange-400 mb-1">24/7</div>
-              <div className="text-muted-foreground text-sm sm:text-base">Always Available</div>
+          {/* Stats + Image */}
+          <div className="bg-black/40 rounded-[40px] hover:from-[#f97316] hover:to-[#392445]   shadow-xl shadow-orange-500/20 p-6 sm:p-10 max-w-5xl mx-auto animate-fade-in-up mb-10">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-8 mb-8">
+              <div className="glass p-4 sm:p-6 rounded-2xl border border-white/20 hover:border-orange-400 transition-all duration-300 group hover:scale-105">
+                <div className="text-2xl sm:text-3xl font-bold text-orange-400 mb-1">24/7</div>
+                <div className="text-muted-foreground text-sm sm:text-base">Always Available</div>
+              </div>
+              <div className="glass p-4 sm:p-6 rounded-2xl border border-white/20 hover:border-orange-400 transition-all duration-300 group hover:scale-105">
+                <div className="text-2xl sm:text-3xl font-bold text-orange-400 mb-1">300%</div>
+                <div className="text-muted-foreground text-sm sm:text-base">Faster Response</div>
+              </div>
+              <div className="glass p-4 sm:p-6 rounded-2xl border border-white/20 hover:border-orange-400 transition-all duration-300 group hover:scale-105">
+                <div className="text-2xl sm:text-3xl font-bold text-orange-400 mb-1">85%</div>
+                <div className="text-muted-foreground text-sm sm:text-base">More Conversions</div>
+              </div>
             </div>
-            <div
-              className="glass p-4 sm:p-6 rounded-2xl border border-white/20 hover:border-orange-400 transition-all duration-300 group hover:scale-105 animate-fade-in-up"
-              style={{ animationDelay: '1.3s' }}
-            >
-              <div className="text-2xl sm:text-3xl font-bold text-orange-400 mb-1">300%</div>
-              <div className="text-muted-foreground text-sm sm:text-base">Faster Response</div>
-            </div>
-            <div
-              className="glass p-4 sm:p-6 rounded-2xl border border-white/20 hover:border-orange-400 transition-all duration-300 group hover:scale-105 animate-fade-in-up"
-              style={{ animationDelay: '1.5s' }}
-            >
-              <div className="text-2xl sm:text-3xl font-bold text-orange-400 mb-1">85%</div>
-              <div className="text-muted-foreground text-sm sm:text-base">More Conversions</div>
+            {/* Home Image */}
+            <div className="flex justify-center">
+              <img
+                src={home}
+                alt="Home Illustration"
+                className="rounded-[32px] shadow-lg shadow-orange-500/30 max-w-full sm:max-w-lg md:max-w-4xl object-cover transform hover:scale-105 transition-transform duration-500"
+              />
             </div>
           </div>
+
         </div>
       </div>
 
       {/* Scroll Indicator */}
-      <div className="absolute bottom-6 sm:bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
-      </div>
+      <div className="absolute bottom-6 sm:bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce" />
     </section>
   );
 };

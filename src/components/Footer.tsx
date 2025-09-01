@@ -1,7 +1,4 @@
-import { useEffect, useRef } from 'react';
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { Button } from './ui/button';
+import React from 'react';
 import { 
   Phone, 
   Mail, 
@@ -17,53 +14,22 @@ import {
   Star
 } from 'lucide-react';
 
-gsap.registerPlugin(ScrollTrigger);
+// Assuming you have a Button component from Shadcn/ui
+const Button = ({ children, className, variant = 'default', ...props }) => {
+  const baseClasses = "font-medium rounded-lg transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-400";
+  const variants = {
+    default: "bg-primary text-primary-foreground hover:bg-primary/90",
+    outline: "border border-input bg-background hover:bg-accent hover:text-accent-foreground",
+    ghost: "hover:bg-accent hover:text-accent-foreground",
+  };
+  return (
+    <button className={`${baseClasses} ${variants[variant]} ${className}`} {...props}>
+      {children}
+    </button>
+  );
+};
 
 const Footer = () => {
-  const footerRef = useRef<HTMLDivElement>(null);
-  const ctaRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      // CTA Section Animation
-      gsap.fromTo(ctaRef.current,
-        { opacity: 0, y: 30 },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 1,
-          ease: "power2.out",
-          scrollTrigger: {
-            trigger: ctaRef.current,
-            start: "top 80%",
-            end: "bottom 20%",
-            toggleActions: "play none none reverse"
-          }
-        }
-      );
-
-      // Footer links animation
-      gsap.fromTo(footerRef.current?.querySelectorAll('.footer-section'),
-        { opacity: 0, y: 20 },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.6,
-          stagger: 0.1,
-          ease: "power2.out",
-          scrollTrigger: {
-            trigger: footerRef.current,
-            start: "top 90%",
-            end: "bottom 20%",
-            toggleActions: "play none none reverse"
-          }
-        }
-      );
-    }, footerRef);
-
-    return () => ctx.revert();
-  }, []);
-
   const quickLinks = [
     { name: 'Home', href: '#home' },
     { name: 'About', href: '#about' },
@@ -88,9 +54,9 @@ const Footer = () => {
   ];
 
   return (
-    <footer ref={footerRef} className="bg-gradient-to-b from-background to-secondary/20">
-      {/* Final CTA Section */}
-      <div ref={ctaRef} className="py-20 border-b border-border/20">
+    <footer className="bg-gradient-to-b from-background to-secondary/20">
+      {/* CTA Section */}
+      <div className="py-20 border-b border-border/20">
         <div className="container mx-auto px-4 text-center">
           <div className="max-w-4xl mx-auto">
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass border border-primary/20 mb-8">
@@ -98,7 +64,7 @@ const Footer = () => {
               <span className="text-sm font-medium gradient-text">Don't Wait Until You're Playing Catch-Up</span>
             </div>
             
-            <h2 className="text-3xl md:text-5xl font-bold mb-6">
+            <h2 className="text-3xl md:text-2xl font-medium mb-6">
               The Future of Business Growth Isn't About{' '}
               <span className="gradient-text">Hiring More People</span>—It's About{' '}
               <span className="text-foreground">Deploying Smarter, Automated Systems</span> That Work 24/7.
@@ -110,11 +76,11 @@ const Footer = () => {
             </p>
             
             <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
-              <Button className="btn-primary">
+              <Button className="btn-primary flex items-center justify-center">
                 <Play className="w-4 h-4 mr-2" />
                 Demo The AI Employee
               </Button>
-              <Button variant="outline" className="btn-secondary">
+              <Button variant="outline" className="btn-secondary flex items-center justify-center">
                 <Shield className="w-4 h-4 mr-2" />
                 Start 7-Day Free Trial
               </Button>
@@ -144,12 +110,12 @@ const Footer = () => {
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12">
             {/* Brand Section */}
-            <div className="footer-section lg:col-span-2">
+            <div className="lg:col-span-2">
               <div className="flex items-center space-x-3 mb-6">
                 <div className="w-12 h-12 bg-gradient-to-r from-primary to-accent rounded-xl flex items-center justify-center">
                   <Phone className="w-6 h-6 text-white" />
                 </div>
-                <span className="text-2xl font-bold gradient-text">AI EMPLOYEE</span>
+                <span className="text-2xl font-medium gradient-text">AI EMPLOYEE</span>
               </div>
               <p className="text-muted-foreground mb-6 max-w-md leading-relaxed">
                 Let your AI Employee Capture Leads, Manage Bookings, and respond naturally to client 
@@ -161,24 +127,24 @@ const Footer = () => {
                 <div className="flex items-center gap-3">
                   <Phone className="w-5 h-5 text-primary" />
                   <a href="tel:+18508091888" className="hover:text-primary transition-colors">
-                    +1 850-809-1888
+                    +91 99306 70707
                   </a>
                 </div>
                 <div className="flex items-center gap-3">
                   <Mail className="w-5 h-5 text-primary" />
                   <a href="mailto:support@info.aiemployee.in" className="hover:text-primary transition-colors">
-                    support@info.aiemployee.in
+                    yurekhsolutions@gmail.com
                   </a>
                 </div>
                 <div className="flex items-center gap-3">
                   <MapPin className="w-5 h-5 text-primary" />
-                  <span className="text-muted-foreground">www.AiEmployee.in</span>
+                  <span className="text-muted-foreground">https://yurekh.com</span>
                 </div>
               </div>
             </div>
 
             {/* Quick Links */}
-            <div className="footer-section">
+            <div>
               <h3 className="font-bold text-lg mb-6">Quick Links</h3>
               <ul className="space-y-3">
                 {quickLinks.map((link) => (
@@ -195,7 +161,7 @@ const Footer = () => {
             </div>
 
             {/* Services */}
-            <div className="footer-section">
+            <div>
               <h3 className="font-bold text-lg mb-6">Services</h3>
               <ul className="space-y-3">
                 {services.map((service) => (
@@ -212,10 +178,10 @@ const Footer = () => {
             </div>
 
             {/* Support */}
-            <div className="footer-section">
+            <div>
               <h3 className="font-bold text-lg mb-6">Support</h3>
               <div className="space-y-4">
-                <Button variant="outline" className="btn-ghost w-full">
+                <Button variant="outline" className="btn-ghost w-full flex items-center justify-center">
                   <MessageCircle className="w-4 h-4 mr-2" />
                   Live Chat
                 </Button>
@@ -223,7 +189,7 @@ const Footer = () => {
                   <p className="text-sm text-muted-foreground mb-2">
                     Have a question? Text us here.
                   </p>
-                  <Button className="btn-primary w-full text-sm">
+                  <Button className="btn-primary w-full text-sm flex items-center justify-center">
                     <MessageCircle className="w-4 h-4 mr-2" />
                     Start Chat
                   </Button>
@@ -238,12 +204,10 @@ const Footer = () => {
       <div className="border-t border-border/20 py-8">
         <div className="container mx-auto px-4">
           <div className="flex flex-col md:flex-row justify-between items-center gap-6">
-            {/* Copyright */}
-            <div className="text-muted-foreground text-sm">
-              © 2025 SpeedLead Consulting LLP - All Rights Reserved.
+            <div className="text-slate-400 text-sm">
+              © 2025 SpeedLead Consulting LLP <span className="text-orange-500">Developed by YUREKH SOLUTIONS</span> - All Rights Reserved
             </div>
 
-            {/* Legal Links */}
             <div className="flex gap-6 text-sm">
               <a href="#privacy" className="text-muted-foreground hover:text-primary transition-colors">
                 Privacy Policy
@@ -253,7 +217,6 @@ const Footer = () => {
               </a>
             </div>
 
-            {/* Social Links */}
             <div className="flex gap-4">
               {socialLinks.map((social, index) => {
                 const IconComponent = social.icon;

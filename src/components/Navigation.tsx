@@ -15,7 +15,7 @@ const Navigation = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const menuItems = ['Home', 'About', 'Products', 'Contact', 'FAQ'];
+  const menuItems = ['Home', 'Demo', 'Pricing', 'Product', 'FAQ'];
 
   return (
     <nav

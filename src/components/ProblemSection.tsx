@@ -1,175 +1,138 @@
-import { useEffect, useRef } from 'react';
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { Phone, Clock, MessageSquare, Star, TrendingDown, AlertTriangle } from 'lucide-react';
-
-gsap.registerPlugin(ScrollTrigger);
+import { Phone, Clock, MessageSquare, Star, TrendingDown, AlertTriangle, Database, Settings, Bot } from 'lucide-react';
+import { motion } from "framer-motion";
 
 const ProblemSection = () => {
-  const sectionRef = useRef(null);
-  const titleRef = useRef(null);
-  const problemsRef = useRef(null);
-
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      // Title animation
-      gsap.fromTo(
-        titleRef.current,
-        { opacity: 0, y: 50 },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 1,
-          ease: "power2.out",
-          scrollTrigger: {
-            trigger: titleRef.current,
-            start: "top 90%", // triggers earlier
-            toggleActions: "play none none reverse"
-          }
-        }
-      );
-
-      // Problems grid items
-      ScrollTrigger.batch(problemsRef.current?.children, {
-        start: "top 90%", // fire when card enters earlier
-        onEnter: (batch) =>
-          gsap.to(batch, {
-            opacity: 1,
-            y: 0,
-            scale: 1,
-            duration: 0.8,
-            stagger: 0.15,
-            ease: "back.out(1.7)",
-          }),
-        onLeaveBack: (batch) =>
-          gsap.to(batch, {
-            opacity: 0,
-            y: 30,
-            scale: 0.95,
-            duration: 0.5,
-          }),
-      });
-    }, sectionRef);
-
-    return () => ctx.revert();
-  }, []);
-
   const problems = [
-    {
-      icon: Phone,
-      title: "Missed Calls = Missed Money",
-      stat: "85%",
-      description: "of customers won't call back if their first call goes unanswered. You're spending money on ads and still missing hot leads",
-      example: "\"I had 6 missed calls on Monday. When I called them back Tuesday, they had already booked with someone else. That's 6 sales gone in 24 hours.\" – HVAC Business, Michigan",
-      color: "text-orange-400"
-    },
-    {
-      icon: Clock,
-      title: "Speed Sells",
-      stat: "300%",
-      description: "Following up within 10 minutes boosts conversions by 300%. But if you wait more than 15 mins… you've lost them.",
-      example: "\"I tested fast follow-up using automation. Called within 5 minutes – closed 3 deals in a day. Earlier, I'd follow up after lunch and wonder why no one responded.\" – Financial Consultant, New Jersey",
-      color: "text-orange-400"
-    },
-    {
-      icon: MessageSquare,
-      title: "Delayed Chat Response = Lost Trust",
-      stat: "5 min",
-      description: "Customers expect instant replies on chat, social, and WhatsApp. Delay more than 5 minutes? They've already moved on.",
-      example: "\"A prospect messaged us on Instagram asking for a quote. I saw it two hours later. They replied, 'Already booked someone else. Thanks anyway!'\" – Personal Trainer, California",
-      color: "text-orange-400"
-    },
-    {
-      icon: TrendingDown,
-      title: "Nights & Weekends = 45% of Business Calls",
-      stat: "45%",
-      description: "Your prospects call after hours — when your team's off. 45% of calls come in when no one's answering.",
-      example: "\"People messaged us on Facebook about party orders. I'd respond 2 hours later – they were already done talking to a competitor who replied in 30 seconds.\" – Catering Business, Atlanta",
-      color: "text-orange-400"
-    },
-    {
-      icon: AlertTriangle,
-      title: "Follow-Up is the Fortune",
-      stat: "60%",
-      description: "60% of sales need at least 5 follow-ups. But 44% of businesses quit after just one. You're stopping before the magic happens.",
-      example: "\"A client ghosted me after the first call. I followed up 4 times with short Emails and sms check-ins. On the 5th try, he said, 'I was busy, but I appreciate the follow-up. Let's do this.' Closed a $35k project.\" – Home Remodeling Contractor, Florida",
-      color: "text-orange-400"
-    },
-    {
-      icon: Star,
-      title: "Poor Review Management = Reputation Damage",
-      stat: "1 star",
-      description: "You work hard to give great service… but 1 bad review can kill trust. Happy customers often forget to leave reviews– while angry ones don't",
-      example: "\"We didn't realize how many unhappy customers were silently leaving. Then 3 back-to-back 1-star reviews hit our Google profile. It tanked our online traffic.\" – Dental Practice, New Jersey",
-      color: "text-orange-400"
-    }
+    { icon: Phone, title: "Missed Calls = Missed Money", stat: "85%", description: "Most customers won’t call back if their first call goes unanswered." },
+    { icon: Clock, title: "Speed Sells", stat: "300%", description: "Following up within 10 minutes boosts conversions by 300%." },
+    { icon: MessageSquare, title: "Delayed Chat Response", stat: "5 min", description: "Customers expect replies in under 5 minutes." },
+    { icon: TrendingDown, title: "After-Hours Calls", stat: "45%", description: "Almost half of calls happen outside business hours." },
+    { icon: AlertTriangle, title: "Follow-Up Needed", stat: "60%", description: "60% of sales need at least 5 follow-ups." },
+    { icon: Star, title: "Reviews Impact", stat: "1 star", description: "A single bad review can ruin reputation." },
+    { icon: Phone, title: "Lost Leads", stat: "70%", description: "Leads disappear if unanswered in the first hour." },
+    { icon: Clock, title: "Response Time", stat: "10x", description: "Faster replies make you 10x more likely to close." },
+    { icon: MessageSquare, title: "No Chatbot?", stat: "24/7", description: "Customers expect businesses to be available anytime." },
+    { icon: TrendingDown, title: "Competitor Advantage", stat: "2x", description: "Competitors responding faster win double the business." },
+    { icon: AlertTriangle, title: "Lost Follow-Up", stat: "44%", description: "Nearly half of businesses stop after one follow-up." },
+    { icon: Star, title: "Reputation Loss", stat: "90%", description: "90% of customers read reviews before buying." },
   ];
 
   return (
-    <section ref={sectionRef} className="py-20 bg-gradient-to-b from-background to-secondary/10">
+    <section className="py-20 bg-gradient-to-b from-background to-secondary/10 overflow-hidden">
       <div className="container mx-auto px-4">
         {/* Section Header */}
-        <div className="text-center mb-16">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass border border-primary/20 mb-6">
-            <span className="text-sm font-medium gradient-text">The Real Struggles</span>
+        <div className="text-center mb-12">
+          {/* <h2 className="text-4xl md:text-5xl font-bold mb-4">
+            <span className="gradient-text">The Real Struggles</span>
+          </h2> */}
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass border border-orange-400/40 mb-6">
+              <span className="text-4xl md:text-2xl font-medium text-orange-500">The Real Struggles</span>
+            </div>
+          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+            Small businesses face these challenges every single day.
+          </p>
+        </div>
+
+        {/* Marquee Wrapper */}
+        <div className="space-y-12">
+          {/* Row 1 */}
+          <div className="flex overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_15%,black_85%,transparent)]">
+            <div className="flex gap-6 animate-marquee">
+              {problems.map((problem, idx) => {
+                const Icon = problem.icon;
+                return (
+                  <div
+                    key={idx}
+                    className="group backdrop-blur-md bg-white/10 border border-white/20 p-6 rounded-xl w-72 flex-shrink-0 transition-all duration-500 hover:scale-105 hover:rotate-[1deg] relative overflow-hidden"
+                  >
+                    {/* Gradient overlay */}
+                    <div className="absolute inset-0 bg-gradient-to-br from-yellow-500/10 via-orange-500/20 to-pink-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
+
+                    <div className="flex items-center gap-3 mb-4 relative z-10">
+                      <div className="w-10 h-10 bg-gradient-to-r from-orange-500/20 to-orange-400/10 rounded-lg flex items-center justify-center">
+                        <Icon className="w-5 h-5 text-orange-400" />
+                      </div>
+                      <div className="text-xl font-bold text-orange-400">{problem.stat}</div>
+                    </div>
+
+                    <h3 className="text-lg font-semibold mb-2 relative z-10">{problem.title}</h3>
+                    <p className="text-sm text-muted-foreground relative z-10">{problem.description}</p>
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* Duplicate row for seamless loop */}
+            <div className="flex gap-6 animate-marquee" aria-hidden="true">
+              {problems.map((problem, idx) => {
+                const Icon = problem.icon;
+                return (
+                  <div
+                    key={`dup-${idx}`}
+                    className="group backdrop-blur-md bg-white/10 border border-white/20 p-6 rounded-xl w-72 flex-shrink-0 transition-all duration-500 hover:scale-105 hover:rotate-[1deg] relative overflow-hidden"
+                  >
+                    <div className="absolute inset-0 bg-gradient-to-br from-yellow-500/10 via-orange-500/20 to-pink-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
+                    <div className="flex items-center gap-3 mb-4 relative z-10">
+                      <div className="w-10 h-10 bg-gradient-to-r from-orange-500/20 to-orange-400/10 rounded-lg flex items-center justify-center">
+                        <Icon className="w-5 h-5 text-orange-400" />
+                      </div>
+                      <div className="text-xl font-bold text-orange-400">{problem.stat}</div>
+                    </div>
+                    <h3 className="text-lg font-semibold mb-2 relative z-10">{problem.title}</h3>
+                    <p className="text-sm text-muted-foreground relative z-10">{problem.description}</p>
+                  </div>
+                );
+              })}
+            </div>
           </div>
-          <h2 
-            ref={titleRef}
-            className="text-4xl md:text-5xl font-bold mb-6"
-          >
-            <span className="gradient-text">Let's Get Real</span> About the{' '}
-            <span className="text-foreground">Struggles</span>
-          </h2>
-          <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-            Here's what we've seen time and again from small and mid-sized business owners.
-          </p>
-        </div>
 
-        {/* Problems Grid */}
-        <div 
-          ref={problemsRef} 
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
-        >
-          {problems.map((problem, index) => {
-            const IconComponent = problem.icon;
-            return (
-              <div
-                key={index}
-                className="glass p-8 rounded-2xl opacity-0 transform translate-y-6 scale-95 will-change-transform will-change-opacity hover:shadow-glow transition-all duration-500 group hover:scale-105"
-              >
-                <div className="flex items-center gap-4 mb-6">
-                  <div className="w-12 h-12 bg-gradient-to-r from-primary/20 to-accent/20 rounded-xl flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
-                    <IconComponent className={`w-6 h-6 ${problem.color}`} />
+          {/* Row 2 (reverse) */}
+          <div className="flex overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_15%,black_85%,transparent)]">
+            <div className="flex gap-6 animate-marquee-reverse">
+              {problems.map((problem, idx) => {
+                const Icon = problem.icon;
+                return (
+                  <div
+                    key={`rev-${idx}`}
+                    className="group backdrop-blur-md bg-white/10 border border-white/20 p-6 rounded-xl w-72 flex-shrink-0 transition-all duration-500 hover:scale-105 hover:-rotate-[1deg] relative overflow-hidden"
+                  >
+                    <div className="absolute inset-0 bg-gradient-to-br from-yellow-500/10 via-orange-500/20 to-pink-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
+                    <div className="flex items-center gap-3 mb-4 relative z-10">
+                      <div className="w-10 h-10 bg-gradient-to-r from-orange-500/20 to-orange-400/10 rounded-lg flex items-center justify-center">
+                        <Icon className="w-5 h-5 text-orange-400" />
+                      </div>
+                      <div className="text-xl font-bold text-orange-400">{problem.stat}</div>
+                    </div>
+                    <h3 className="text-lg font-semibold mb-2 relative z-10">{problem.title}</h3>
+                    <p className="text-sm text-muted-foreground relative z-10">{problem.description}</p>
                   </div>
-                  <div className={`text-3xl font-bold ${problem.color}`}>
-                    {problem.stat}
+                );
+              })}
+            </div>
+
+            {/* Duplicate row reverse */}
+            <div className="flex gap-6 animate-marquee-reverse" aria-hidden="true">
+              {problems.map((problem, idx) => {
+                const Icon = problem.icon;
+                return (
+                  <div
+                    key={`revdup-${idx}`}
+                    className="group backdrop-blur-md bg-white/10 border border-white/20 p-6 rounded-xl w-72 flex-shrink-0 transition-all duration-500 hover:scale-105 hover:-rotate-[1deg] relative overflow-hidden"
+                  >
+                    <div className="absolute inset-0 bg-gradient-to-br from-yellow-500/10 via-orange-500/20 to-pink-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
+                    <div className="flex items-center gap-3 mb-4 relative z-10">
+                      <div className="w-10 h-10 bg-gradient-to-r from-orange-500/20 to-orange-400/10 rounded-lg flex items-center justify-center">
+                        <Icon className="w-5 h-5 text-orange-400" />
+                      </div>
+                      <div className="text-xl font-bold text-orange-400">{problem.stat}</div>
+                    </div>
+                    <h3 className="text-lg font-semibold mb-2 relative z-10">{problem.title}</h3>
+                    <p className="text-sm text-muted-foreground relative z-10">{problem.description}</p>
                   </div>
-                </div>
-
-                <h3 className="text-xl font-bold mb-4 group-hover:text-primary transition-colors duration-300">
-                  {problem.title}
-                </h3>
-
-                <p className="text-muted-foreground mb-6 leading-relaxed">
-                  {problem.description}
-                </p>
-
-                <div className="p-4 bg-secondary/30 rounded-lg border-l-4 border-primary/50">
-                  <p className="text-sm text-muted-foreground italic">
-                    {problem.example}
-                  </p>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-
-        {/* Bottom CTA */}
-        <div className="text-center mt-16 p-8 glass rounded-2xl border border-primary/20">
-          <p className="text-xl md:text-2xl font-semibold text-foreground mb-4">
-            You may not see it, but every missed call, delayed response, or forgotten follow-up is{' '}
-            <span className="gradient-text">money walking straight into your competitor's pocket.</span>
-          </p>
+                );
+              })}
+            </div>
+          </div>
         </div>
       </div>
     </section>
